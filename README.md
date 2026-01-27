@@ -30,17 +30,61 @@ Convert Apple Health Export.xml files into organized CSV and JSON formats with b
 
 ### 安装 Installation
 
+**方法 1: 从 GitHub 安装（推荐）**
 ```bash
-# 创建虚拟环境（推荐）
-python3 -m venv venv
-source venv/bin/activate  # Linux/Mac
-# 或 venv\Scripts\activate  # Windows
+pip install git+https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+```
 
-# 安装依赖
-pip install -r requirements.txt
+**方法 2: 从源代码安装**
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+cd apple-health-converter
+pip install .
+```
+
+**方法 3: 开发模式（用于贡献代码）**
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+cd apple-health-converter
+pip install -e .
+```
+
+---
+
+**Method 1: Install from GitHub (Recommended)**
+```bash
+pip install git+https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+```
+
+**Method 2: Install from Source**
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+cd apple-health-converter
+pip install .
+```
+
+**Method 3: Development Mode (for contributors)**
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter.git
+cd apple-health-converter
+pip install -e .
 ```
 
 ### 基本使用 Basic Usage
+
+安装后，可以使用命令行工具：
+After installation, use the command-line tool:
+
+```bash
+# 转换数据 / Convert data
+apple-health-converter export.xml --output converted_data
+
+# 或直接运行模块 / Or run as module
+python -m main export.xml --output converted_data
+```
+
+如果未安装包，也可以直接运行脚本：
+If you haven't installed the package, you can run the script directly:
 
 ```bash
 # 1. 转换 XML 数据（默认查找当前目录的 export.xml）
