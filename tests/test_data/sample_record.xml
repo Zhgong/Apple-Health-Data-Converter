@@ -1,0 +1,9 @@
+<Record type="HKQuantityTypeIdentifierHeartRate"
+        sourceName="Apple Watch"
+        unit="count/min"
+        value="72"
+        creationDate="2019-01-12 17:10:44 -0800"
+        startDate="2019-01-12 17:10:44 -0800"
+        endDate="2019-01-12 17:10:44 -0800">
+    <MetadataEntry key="HKMetadataKeyHeartRateMotionContext" value="0"/>
+</Record>
