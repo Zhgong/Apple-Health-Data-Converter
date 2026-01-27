@@ -1,13 +1,15 @@
 """Parser for Apple Health ActivitySummary elements."""
 
 from dateutil import parser as date_parser
+from typing import Dict, Any, List
+from xml.etree.ElementTree import Element
 
 
 class ActivitySummaryParser:
     """Parse and normalize ActivitySummary elements from Apple Health export."""
 
     # Fields to extract from ActivitySummary elements
-    ACTIVITY_FIELDS = [
+    ACTIVITY_FIELDS: List[str] = [
         'dateComponents',
         'activeEnergyBurned',
         'activeEnergyBurnedGoal',
@@ -20,11 +22,11 @@ class ActivitySummaryParser:
         'appleStandHoursGoal',
     ]
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize activity summary parser."""
-        self.activities_parsed = 0
+        self.activities_parsed: int = 0
 
-    def parse(self, element):
+    def parse(self, element: Element) -> Dict[str, Any]:
         """Parse an ActivitySummary element into a normalized dict.
 
         Args:
@@ -52,7 +54,7 @@ class ActivitySummaryParser:
         return activity
 
     @staticmethod
-    def to_snake_case(camel_case):
+    def to_snake_case(camel_case: str) -> str:
         """Convert camelCase to snake_case.
 
         Args:

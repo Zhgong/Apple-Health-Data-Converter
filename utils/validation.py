@@ -1,10 +1,18 @@
 """Data validation utilities."""
 
 from datetime import datetime
+from typing import Dict, Any, Tuple, Optional
 
 
-def validate_record(record):
-    """Validate a health record."""
+def validate_record(record: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
+    """Validate a health record.
+
+    Args:
+        record: Dictionary containing health record data
+
+    Returns:
+        Tuple of (is_valid, error_message)
+    """
     required_fields = ['type', 'value', 'startDate']
 
     for field in required_fields:
@@ -14,8 +22,15 @@ def validate_record(record):
     return True, None
 
 
-def validate_date_format(date_str):
-    """Validate date string format."""
+def validate_date_format(date_str: str) -> bool:
+    """Validate date string format.
+
+    Args:
+        date_str: Date string to validate
+
+    Returns:
+        True if valid ISO format date, False otherwise
+    """
     try:
         datetime.fromisoformat(date_str.replace('Z', '+00:00'))
         return True
@@ -23,8 +38,15 @@ def validate_date_format(date_str):
         return False
 
 
-def sanitize_filename(name):
-    """Sanitize a string for use as a filename."""
+def sanitize_filename(name: str) -> str:
+    """Sanitize a string for use as a filename.
+
+    Args:
+        name: String to sanitize (e.g., 'HKQuantityTypeIdentifierHeartRate')
+
+    Returns:
+        Sanitized filename string (e.g., 'heart_rate')
+    """
     # Remove HKQuantityTypeIdentifier or HKCategoryTypeIdentifier prefix
     if name.startswith('HKQuantityTypeIdentifier'):
         name = name[len('HKQuantityTypeIdentifier'):]

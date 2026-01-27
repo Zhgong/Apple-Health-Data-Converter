@@ -4,27 +4,28 @@ import csv
 import os
 from collections import defaultdict
 from config import Config
+from typing import Dict, List, Any, Optional, Set
 
 
 class CSVWriter:
     """Write health records to CSV files with batching."""
 
-    def __init__(self, output_dir, batch_size=None):
+    def __init__(self, output_dir: str, batch_size: Optional[int] = None) -> None:
         """Initialize CSV writer.
 
         Args:
             output_dir: Base output directory
             batch_size: Number of records to batch before writing
         """
-        self.output_dir = output_dir
-        self.batch_size = batch_size or Config.BATCH_SIZE
-        self.batches = defaultdict(list)  # type_name -> list of records
-        self.file_handles = {}  # type_name -> file handle
-        self.csv_writers = {}  # type_name -> csv.DictWriter
-        self.headers_written = set()  # Track which files have headers
-        self.record_counts = defaultdict(int)  # Track records per type
+        self.output_dir: str = output_dir
+        self.batch_size: int = batch_size or Config.BATCH_SIZE
+        self.batches: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        self.file_handles: Dict[str, Any] = {}
+        self.csv_writers: Dict[str, csv.DictWriter] = {}
+        self.headers_written: Set[str] = set()
+        self.record_counts: Dict[str, int] = defaultdict(int)
 
-    def add_record(self, type_name, record):
+    def add_record(self, type_name: str, record: Dict[str, Any]) -> None:
         """Add a record to the batch.
 
         Args:
@@ -37,7 +38,7 @@ class CSVWriter:
         if len(self.batches[type_name]) >= self.batch_size:
             self.flush_batch(type_name)
 
-    def flush_batch(self, type_name):
+    def flush_batch(self, type_name: str) -> None:
         """Flush a batch of records to CSV.
 
         Args:
@@ -68,12 +69,12 @@ class CSVWriter:
         # Clear batch
         self.batches[type_name] = []
 
-    def flush_all(self):
+    def flush_all(self) -> None:
         """Flush all pending batches."""
         for type_name in list(self.batches.keys()):
             self.flush_batch(type_name)
 
-    def _create_writer(self, type_name, sample_record):
+    def _create_writer(self, type_name: str, sample_record: Dict[str, Any]) -> None:
         """Create a CSV writer for a type.
 
         Args:
@@ -108,7 +109,7 @@ class CSVWriter:
 
         self.csv_writers[type_name] = writer
 
-    def _get_fieldnames(self, record):
+    def _get_fieldnames(self, record: Dict[str, Any]) -> List[str]:
         """Get CSV field names from a record.
 
         Args:
@@ -138,7 +139,7 @@ class CSVWriter:
 
         return [f for f in standard_fields if f in record] + additional_fields
 
-    def _flatten_record(self, record):
+    def _flatten_record(self, record: Dict[str, Any]) -> Dict[str, Any]:
         """Flatten a record for CSV output.
 
         Args:
@@ -155,7 +156,7 @@ class CSVWriter:
 
         return flattened
 
-    def close(self):
+    def close(self) -> None:
         """Close all file handles."""
         # Flush any remaining batches
         self.flush_all()
@@ -167,7 +168,7 @@ class CSVWriter:
         self.file_handles.clear()
         self.csv_writers.clear()
 
-    def get_stats(self):
+    def get_stats(self) -> Dict[str, int]:
         """Get statistics about records written.
 
         Returns:
@@ -175,10 +176,10 @@ class CSVWriter:
         """
         return dict(self.record_counts)
 
-    def __enter__(self):
+    def __enter__(self) -> 'CSVWriter':
         """Context manager entry."""
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         """Context manager exit."""
         self.close()

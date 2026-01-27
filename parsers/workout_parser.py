@@ -1,13 +1,15 @@
 """Parser for Apple Health Workout elements."""
 
 from dateutil import parser as date_parser
+from typing import Dict, Any, List
+from xml.etree.ElementTree import Element
 
 
 class WorkoutParser:
     """Parse and normalize Workout elements from Apple Health export."""
 
     # Fields to extract from Workout elements
-    WORKOUT_FIELDS = [
+    WORKOUT_FIELDS: List[str] = [
         'workoutActivityType',
         'duration',
         'durationUnit',
@@ -23,11 +25,11 @@ class WorkoutParser:
         'endDate',
     ]
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize workout parser."""
-        self.workouts_parsed = 0
+        self.workouts_parsed: int = 0
 
-    def parse(self, element):
+    def parse(self, element: Element) -> Dict[str, Any]:
         """Parse a Workout element into a normalized dict.
 
         Args:
@@ -52,7 +54,7 @@ class WorkoutParser:
                     pass
 
         # Parse workout statistics (nested elements)
-        workout_stats = []
+        workout_stats: List[Dict[str, str]] = []
         for stat_elem in element.findall('WorkoutStatistics'):
             stat = {
                 'type': stat_elem.get('type', ''),
@@ -70,7 +72,7 @@ class WorkoutParser:
             workout['statistics'] = workout_stats
 
         # Parse workout events (if any)
-        workout_events = []
+        workout_events: List[Dict[str, str]] = []
         for event_elem in element.findall('WorkoutEvent'):
             event = {
                 'type': event_elem.get('type', ''),
@@ -86,7 +88,7 @@ class WorkoutParser:
         # Extract metadata if present
         metadata_elements = element.findall('MetadataEntry')
         if metadata_elements:
-            metadata = {}
+            metadata: Dict[str, str] = {}
             for meta_elem in metadata_elements:
                 key = meta_elem.get('key', '')
                 value = meta_elem.get('value', '')
@@ -97,7 +99,7 @@ class WorkoutParser:
         return workout
 
     @staticmethod
-    def parse_date(date_string):
+    def parse_date(date_string: str) -> str:
         """Parse date string to ISO format.
 
         Args:
@@ -113,7 +115,7 @@ class WorkoutParser:
             return date_string
 
     @staticmethod
-    def to_snake_case(camel_case):
+    def to_snake_case(camel_case: str) -> str:
         """Convert camelCase to snake_case.
 
         Args:
@@ -129,7 +131,7 @@ class WorkoutParser:
             result.append(char.lower())
         return ''.join(result)
 
-    def get_workout_type(self, element):
+    def get_workout_type(self, element: Element) -> str:
         """Extract the workout type from an element.
 
         Args:
@@ -140,7 +142,7 @@ class WorkoutParser:
         """
         return element.get('workoutActivityType', 'unknown')
 
-    def normalize_type_name(self, type_name):
+    def normalize_type_name(self, type_name: str) -> str:
         """Normalize workout type name for use as identifier.
 
         Args:

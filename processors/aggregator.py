@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timedelta
 import os
+from typing import Dict, Optional
 
 
 class HealthDataAggregator:
@@ -46,7 +47,7 @@ class HealthDataAggregator:
             for fmt in ['csv', 'json']:
                 os.makedirs(self.output_dir / level / fmt, exist_ok=True)
 
-        stats = {
+        stats: Dict[str, Dict[str, int]] = {
             'daily': {},
             'weekly': {},
             'monthly': {}

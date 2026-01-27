@@ -2,13 +2,15 @@
 
 from dateutil import parser as date_parser
 from datetime import datetime
+from typing import Dict, Any, List
+from xml.etree.ElementTree import Element
 
 
 class RecordParser:
     """Parse and normalize Record elements from Apple Health export."""
 
     # Fields to extract from Record elements
-    RECORD_FIELDS = [
+    RECORD_FIELDS: List[str] = [
         'type',
         'sourceName',
         'sourceVersion',
@@ -21,16 +23,16 @@ class RecordParser:
     ]
 
     # Additional metadata fields
-    METADATA_FIELDS = [
+    METADATA_FIELDS: List[str] = [
         'HKMetadataKeyHeartRateMotionContext',
         'HKMetadataKeyVO2MaxTestType',
     ]
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize record parser."""
-        self.records_parsed = 0
+        self.records_parsed: int = 0
 
-    def parse(self, element):
+    def parse(self, element: Element) -> Dict[str, Any]:
         """Parse a Record element into a normalized dict.
 
         Args:
@@ -57,7 +59,7 @@ class RecordParser:
         # Extract metadata if present
         metadata_elements = element.findall('MetadataEntry')
         if metadata_elements:
-            metadata = {}
+            metadata: Dict[str, str] = {}
             for meta_elem in metadata_elements:
                 key = meta_elem.get('key', '')
                 value = meta_elem.get('value', '')
@@ -68,7 +70,7 @@ class RecordParser:
         return record
 
     @staticmethod
-    def parse_date(date_string):
+    def parse_date(date_string: str) -> str:
         """Parse date string to ISO format.
 
         Args:
@@ -84,7 +86,7 @@ class RecordParser:
             return date_string
 
     @staticmethod
-    def to_snake_case(camel_case):
+    def to_snake_case(camel_case: str) -> str:
         """Convert camelCase to snake_case.
 
         Args:
@@ -100,7 +102,7 @@ class RecordParser:
             result.append(char.lower())
         return ''.join(result)
 
-    def get_record_type(self, element):
+    def get_record_type(self, element: Element) -> str:
         """Extract the record type from an element.
 
         Args:
@@ -111,7 +113,7 @@ class RecordParser:
         """
         return element.get('type', 'unknown')
 
-    def normalize_type_name(self, type_name):
+    def normalize_type_name(self, type_name: str) -> str:
         """Normalize type name for use as filename.
 
         Args:
