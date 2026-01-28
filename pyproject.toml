@@ -10,7 +10,7 @@ readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Zhou", email = "your.email@example.com"}  # TODO: Update with your real email
+    {name = "Zhou", email = "sean.gongz@gmail.com"}  # TODO: Update with your real email
 ]
 maintainers = [
     {name = "Claude Sonnet 4.5", email = "noreply@anthropic.com"}
@@ -56,9 +56,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter"
-Repository = "https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter"
-Issues = "https://github.com/YOUR_GITHUB_USERNAME/apple-health-converter/issues"
+Homepage = "https://github.com/Zhgong/Apple-Health-Data-Converter"
+Repository = "https://github.com/Zhgong/Apple-Health-Data-Converter"
+Issues = "https://github.com/Zhgong/Apple-Health-Data-Converter/issues"
 
 [project.scripts]
 apple-health-converter = "main:main"
