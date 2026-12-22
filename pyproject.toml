@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,10 @@ version = "0.3.1"
 description = "Convert Apple Health Export.xml to organized CSV and JSON with aggregated summaries"
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.8"
-license = {text = "MIT"}
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 authors = [
     {name = "Zhou", email = "sean.gongz@gmail.com"}  # TODO: Update with your real email
-]
-maintainers = [
-    {name = "Claude Sonnet 4.5", email = "noreply@anthropic.com"}
 ]
 keywords = [
     "apple-health",
@@ -27,7 +25,6 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Healthcare Industry",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
